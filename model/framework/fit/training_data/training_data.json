@@ -1,0 +1,328 @@
+{
+  "eos_id": "eos19mt",
+  "slug": "chebifier-antibiotic",
+  "task": "Annotation",
+  "subtask": "Activity prediction",
+  "status": "pointers_only",
+  "caveat": "No output has training data of its own: fixed rules read ChEBI classes predicted by Chebifier. Six outputs (see their notes), such as fluoroquinolones, are 1 only for molecules already in ChEBI, and b_lactamase_inhibitors is always 0. A 1 is a structural class, not measured activity.",
+  "licence_note": "The labels and structures come from ChEBI, under CC BY 4.0. The C3PO deposit states CC0 1.0, but its content is ChEBI data, so the ChEBI terms are recorded.",
+  "label_origin": "none",
+  "negatives": "none",
+  "training_subset": "none",
+  "data_match": "none",
+  "endpoints": [
+    {
+      "name": "amino_acid_der",
+      "status": "derived",
+      "reason_code": "aggregate",
+      "reason": "Fixed rule: 1 if the Chebifier ensemble assigns the molecule to amino-acid derivative (CHEBI:83821); 0 otherwise. Computed at run time from the components in libraries; not trained on its own."
+    },
+    {
+      "name": "aminocoumarins",
+      "status": "derived",
+      "reason_code": "aggregate",
+      "reason": "Fixed rule: 1 if the Chebifier ensemble assigns the molecule to aminocoumarin (CHEBI:85128); 0 otherwise. Computed at run time from the components in libraries; not trained on its own.",
+      "note": "No trained network, program or rule of the ensemble predicts this class: the output can be 1 only when the molecule is already in the ChEBI lookup table."
+    },
+    {
+      "name": "aminoglycosides_aminocyclitols",
+      "status": "derived",
+      "reason_code": "aggregate",
+      "reason": "Fixed rule: 1 if the Chebifier ensemble assigns the molecule to at least one of aminoglycoside (CHEBI:47779), aminoglycoside antibiotic (CHEBI:22507), aminoglycoside phosphate (CHEBI:36974), aminoglycoside sulfate salt (CHEBI:38012), amino cyclitol (CHEBI:61689) or amino cyclitol glycoside (CHEBI:22479); 0 otherwise. Computed at run time from the components in libraries; not trained on its own."
+    },
+    {
+      "name": "aminopyrimidines_trimethoprim_der",
+      "status": "derived",
+      "reason_code": "aggregate",
+      "reason": "Fixed rule: 1 if the Chebifier ensemble assigns the molecule to at least one of aminopyrimidine (CHEBI:38338) or trimethoprim (CHEBI:45924); 0 otherwise. Computed at run time from the components in libraries; not trained on its own."
+    },
+    {
+      "name": "ansamycins_rifamycins_macrolides",
+      "status": "derived",
+      "reason_code": "aggregate",
+      "reason": "Fixed rule: 1 if the Chebifier ensemble assigns the molecule to at least one of ansamycin (CHEBI:22565), rifamycins (CHEBI:26580), macrolide (CHEBI:25106), macrolide antibiotic (CHEBI:25105) or macrolide lactam (CHEBI:145565); 0 otherwise. Computed at run time from the components in libraries; not trained on its own."
+    },
+    {
+      "name": "anthracyclines",
+      "status": "derived",
+      "reason_code": "aggregate",
+      "reason": "Fixed rule: 1 if the Chebifier ensemble assigns the molecule to anthracycline (CHEBI:48120); 0 otherwise. Computed at run time from the components in libraries; not trained on its own."
+    },
+    {
+      "name": "antifungal",
+      "status": "derived",
+      "reason_code": "aggregate",
+      "reason": "Fixed rule: 1 if the Chebifier ensemble assigns the molecule to antibiotic antifungal agent (CHEBI:86478); 0 otherwise. Computed at run time from the components in libraries; not trained on its own."
+    },
+    {
+      "name": "arsenic_cpds",
+      "status": "derived",
+      "reason_code": "aggregate",
+      "reason": "Fixed rule: 1 if the Chebifier ensemble assigns the molecule to at least one of organoarsenic compound (CHEBI:33406), arsenic molecular entity (CHEBI:22632) or arsenic oxoacid (CHEBI:33407); 0 otherwise. Computed at run time from the components in libraries; not trained on its own."
+    },
+    {
+      "name": "b_lactamase_inhibitors",
+      "status": "derived",
+      "reason_code": "aggregate",
+      "reason": "Fixed rule: 1 if the Chebifier ensemble assigns the molecule to EC 3.5.2.6 (beta-lactamase) inhibitor (CHEBI:35625); 0 otherwise. Computed at run time from the components in libraries; not trained on its own.",
+      "note": "Always 0: no component predicts this class. It is a role in ChEBI, with no molecule below it in the is-a hierarchy, so the lookup table cannot return it either."
+    },
+    {
+      "name": "b_lactams_all",
+      "status": "derived",
+      "reason_code": "aggregate",
+      "reason": "Fixed rule: 1 if the Chebifier ensemble assigns the molecule to at least one of beta-lactam (CHEBI:35627) or beta-lactam antibiotic (CHEBI:27933); 0 otherwise. Computed at run time from the components in libraries; not trained on its own."
+    },
+    {
+      "name": "b_lactams_carbapenems",
+      "status": "derived",
+      "reason_code": "aggregate",
+      "reason": "Fixed rule: 1 if the Chebifier ensemble assigns the molecule to carbapenems (CHEBI:46633); 0 otherwise. Computed at run time from the components in libraries; not trained on its own."
+    },
+    {
+      "name": "b_lactams_cephalosporins_cephems",
+      "status": "derived",
+      "reason_code": "aggregate",
+      "reason": "Fixed rule: 1 if the Chebifier ensemble assigns the molecule to at least one of cephalosporin (CHEBI:23066), cephem (CHEBI:38311), oxacephem (CHEBI:55506) or carbacephem (CHEBI:55504); 0 otherwise. Computed at run time from the components in libraries; not trained on its own."
+    },
+    {
+      "name": "b_lactams_monobactams",
+      "status": "derived",
+      "reason_code": "aggregate",
+      "reason": "Fixed rule: 1 if the Chebifier ensemble assigns the molecule to monobactam (CHEBI:50695); 0 otherwise. Computed at run time from the components in libraries; not trained on its own.",
+      "note": "No trained network, program or rule of the ensemble predicts this class: the output can be 1 only when the molecule is already in the ChEBI lookup table."
+    },
+    {
+      "name": "b_lactams_penicillins",
+      "status": "derived",
+      "reason_code": "aggregate",
+      "reason": "Fixed rule: 1 if the Chebifier ensemble assigns the molecule to at least one of penicillin (CHEBI:17334), penicillanic acids (CHEBI:25865) or penicillanic acid ester (CHEBI:51212); 0 otherwise. Computed at run time from the components in libraries; not trained on its own."
+    },
+    {
+      "name": "biguanides",
+      "status": "derived",
+      "reason_code": "aggregate",
+      "reason": "Fixed rule: 1 if the Chebifier ensemble assigns the molecule to biguanides (CHEBI:53662); 0 otherwise. Computed at run time from the components in libraries; not trained on its own.",
+      "note": "No trained network, program or rule of the ensemble predicts this class: the output can be 1 only when the molecule is already in the ChEBI lookup table."
+    },
+    {
+      "name": "depsipeptides",
+      "status": "derived",
+      "reason_code": "aggregate",
+      "reason": "Fixed rule: 1 if the Chebifier ensemble assigns the molecule to at least one of depsipeptide (CHEBI:23643) or cyclodepsipeptide (CHEBI:35213); 0 otherwise. Computed at run time from the components in libraries; not trained on its own."
+    },
+    {
+      "name": "fluoroquinolones",
+      "status": "derived",
+      "reason_code": "aggregate",
+      "reason": "Fixed rule: 1 if the Chebifier ensemble assigns the molecule to fluoroquinolone antibiotic (CHEBI:87211); 0 otherwise. Computed at run time from the components in libraries; not trained on its own.",
+      "note": "No trained network, program or rule of the ensemble predicts this class: the output can be 1 only when the molecule is already in the ChEBI lookup table."
+    },
+    {
+      "name": "glycopeptides",
+      "status": "derived",
+      "reason_code": "aggregate",
+      "reason": "Fixed rule: 1 if the Chebifier ensemble assigns the molecule to glycopeptide (CHEBI:24396); 0 otherwise. Computed at run time from the components in libraries; not trained on its own."
+    },
+    {
+      "name": "hydrazides",
+      "status": "derived",
+      "reason_code": "aggregate",
+      "reason": "Fixed rule: 1 if the Chebifier ensemble assigns the molecule to hydrazide (CHEBI:35362); 0 otherwise. Computed at run time from the components in libraries; not trained on its own."
+    },
+    {
+      "name": "lc_fatty_acids",
+      "status": "derived",
+      "reason_code": "aggregate",
+      "reason": "Fixed rule: 1 if the Chebifier ensemble assigns the molecule to at least one of long-chain fatty acid (CHEBI:15904) or long-chain fatty acid anion (CHEBI:57560); 0 otherwise. Computed at run time from the components in libraries; not trained on its own."
+    },
+    {
+      "name": "lipopeptides",
+      "status": "derived",
+      "reason_code": "aggregate",
+      "reason": "Fixed rule: 1 if the Chebifier ensemble assigns the molecule to lipopeptide (CHEBI:46895); 0 otherwise. Computed at run time from the components in libraries; not trained on its own."
+    },
+    {
+      "name": "mc_fatty_acids",
+      "status": "derived",
+      "reason_code": "aggregate",
+      "reason": "Fixed rule: 1 if the Chebifier ensemble assigns the molecule to at least one of medium-chain fatty acid (CHEBI:59554) or medium-chain fatty acid anion (CHEBI:59558); 0 otherwise. Computed at run time from the components in libraries; not trained on its own."
+    },
+    {
+      "name": "nitrofurans",
+      "status": "derived",
+      "reason_code": "aggregate",
+      "reason": "Fixed rule: 1 if the Chebifier ensemble assigns the molecule to nitrofuran antibiotic (CHEBI:87230); 0 otherwise. Computed at run time from the components in libraries; not trained on its own.",
+      "note": "No trained network, program or rule of the ensemble predicts this class: the output can be 1 only when the molecule is already in the ChEBI lookup table."
+    },
+    {
+      "name": "nucleosides",
+      "status": "derived",
+      "reason_code": "aggregate",
+      "reason": "Fixed rule: 1 if the Chebifier ensemble assigns the molecule to nucleoside (CHEBI:33838); 0 otherwise. Computed at run time from the components in libraries; not trained on its own."
+    },
+    {
+      "name": "oxazolidinones",
+      "status": "derived",
+      "reason_code": "aggregate",
+      "reason": "Fixed rule: 1 if the Chebifier ensemble assigns the molecule to oxazolidinone (CHEBI:55374); 0 otherwise. Computed at run time from the components in libraries; not trained on its own."
+    },
+    {
+      "name": "penams",
+      "status": "derived",
+      "reason_code": "aggregate",
+      "reason": "Fixed rule: 1 if the Chebifier ensemble assigns the molecule to penams (CHEBI:35992); 0 otherwise. Computed at run time from the components in libraries; not trained on its own."
+    },
+    {
+      "name": "peroxides",
+      "status": "derived",
+      "reason_code": "aggregate",
+      "reason": "Fixed rule: 1 if the Chebifier ensemble assigns the molecule to peroxides (CHEBI:25940); 0 otherwise. Computed at run time from the components in libraries; not trained on its own."
+    },
+    {
+      "name": "phenols",
+      "status": "derived",
+      "reason_code": "aggregate",
+      "reason": "Fixed rule: 1 if the Chebifier ensemble assigns the molecule to at least one of phenols (CHEBI:33853) or polyphenol (CHEBI:26195); 0 otherwise. Computed at run time from the components in libraries; not trained on its own."
+    },
+    {
+      "name": "phosphonic_acid_der",
+      "status": "derived",
+      "reason_code": "aggregate",
+      "reason": "Fixed rule: 1 if the Chebifier ensemble assigns the molecule to at least one of phosphonic acid derivative (CHEBI:37588) or phosphonic acids (CHEBI:26069); 0 otherwise. Computed at run time from the components in libraries; not trained on its own."
+    },
+    {
+      "name": "polyketides_type_1",
+      "status": "derived",
+      "reason_code": "aggregate",
+      "reason": "Fixed rule: 1 if the Chebifier ensemble assigns the molecule to polyketide (CHEBI:26188) and at least one of macrolide (CHEBI:25106) or macrolide antibiotic (CHEBI:25105); 0 otherwise. Computed at run time from the components in libraries; not trained on its own."
+    },
+    {
+      "name": "polyketides_type_2",
+      "status": "derived",
+      "reason_code": "aggregate",
+      "reason": "Fixed rule: 1 if the Chebifier ensemble assigns the molecule to polyketide (CHEBI:26188) and tetracyclines (CHEBI:26895); 0 otherwise. Computed at run time from the components in libraries; not trained on its own."
+    },
+    {
+      "name": "polypeptides",
+      "status": "derived",
+      "reason_code": "aggregate",
+      "reason": "Fixed rule: 1 if the Chebifier ensemble assigns the molecule to polypeptide (CHEBI:15841); 0 otherwise. Computed at run time from the components in libraries; not trained on its own."
+    },
+    {
+      "name": "pyrazines",
+      "status": "derived",
+      "reason_code": "aggregate",
+      "reason": "Fixed rule: 1 if the Chebifier ensemble assigns the molecule to pyrazines (CHEBI:38314); 0 otherwise. Computed at run time from the components in libraries; not trained on its own."
+    },
+    {
+      "name": "pyridinium",
+      "status": "derived",
+      "reason_code": "aggregate",
+      "reason": "Fixed rule: 1 if the Chebifier ensemble assigns the molecule to at least one of pyridinium salt (CHEBI:38188) or pyridinium ion (CHEBI:50334); 0 otherwise. Computed at run time from the components in libraries; not trained on its own.",
+      "note": "No trained network, program or rule of the ensemble predicts these classes: the output can be 1 only when the molecule is already in the ChEBI lookup table."
+    },
+    {
+      "name": "quat_ammonium_cpds",
+      "status": "derived",
+      "reason_code": "aggregate",
+      "reason": "Fixed rule: 1 if the Chebifier ensemble assigns the molecule to at least one of quaternary ammonium ion (CHEBI:35267) or quaternary ammonium salt (CHEBI:35273); 0 otherwise. Computed at run time from the components in libraries; not trained on its own."
+    },
+    {
+      "name": "quinolines",
+      "status": "derived",
+      "reason_code": "aggregate",
+      "reason": "Fixed rule: 1 if the Chebifier ensemble assigns the molecule to at least one of quinolines (CHEBI:26513), quinolinemonocarboxylic acid (CHEBI:26512), pyridoquinoline (CHEBI:38921), oxazinoquinoline (CHEBI:53665), aminoquinoline (CHEBI:36709), hydroxyquinoline (CHEBI:38774) or monohydroxyquinoline (CHEBI:38775); 0 otherwise. Computed at run time from the components in libraries; not trained on its own."
+    },
+    {
+      "name": "quinolones",
+      "status": "derived",
+      "reason_code": "aggregate",
+      "reason": "Fixed rule: 1 if the Chebifier ensemble assigns the molecule to at least one of quinolone antibiotic (CHEBI:86324) or quinolone (CHEBI:23765); 0 otherwise. Computed at run time from the components in libraries; not trained on its own."
+    },
+    {
+      "name": "sulfonamides",
+      "status": "derived",
+      "reason_code": "aggregate",
+      "reason": "Fixed rule: 1 if the Chebifier ensemble assigns the molecule to at least one of sulfonamide (CHEBI:35358) or sulfonamide antibiotic (CHEBI:87228); 0 otherwise. Computed at run time from the components in libraries; not trained on its own."
+    }
+  ],
+  "libraries": [
+    {
+      "name": "chebi50-v241",
+      "status": "pointer",
+      "dataset_role": "input-model",
+      "dataset": "ChEBI release 241 (April 2025), ChEBI50 table: molecules with a SMILES and the 1,528 classes that have at least 50 of them below",
+      "n_compounds": 187293,
+      "label_type": "binary",
+      "label_rule": "1 if the class is the ChEBI entry itself or one of its is-a ancestors",
+      "label_origin": "membership",
+      "negatives": "unlabelled",
+      "reason_code": "public_dataset",
+      "reason": "Public file of 37 MB (254 MB unpacked), so it is linked. The exact training split can be rebuilt from it: 149,835 molecules with 1,528 labels each.",
+      "dataset_url": "https://ftp.ebi.ac.uk/pub/databases/chebi/archive/chebi_legacy/archive/rel241/ontology/chebi.obo.gz",
+      "data_license": "CC-BY-4.0",
+      "data_license_source": "https://www.ebi.ac.uk/chebi/about",
+      "data_license_basis": "database-terms",
+      "evidence": "Settings read in the two checkpoints without loading them: chebi_version 241, split seed 42, 1,528 outputs. The table and the 80/10/10 split were rebuilt from the linked file with the logic of chebai (https://github.com/ChEB-AI/python-chebai/blob/v1.0.3/chebai/preprocessing/datasets/chebi.py). The 1,528 classes match the shipped list in the same order, and the positives of the validation part match the shipped metrics files in 1,528 of 1,528 classes for both networks (test part as a control: 1,237). The batches per epoch match too (1,171 and 1,170 of 128).",
+      "confidence": "high",
+      "note": "Trained two of the seven components: an ELECTRA transformer (149,835 molecules) and a residual gated graph network (149,747, because RDKit cannot read 88). Validation part, used to choose the checkpoint and for the F1 weights of the vote: 18,724 and 18,709 molecules. Test part: 18,734. Molecules longer than 300 SMILES tokens, 1,746 of them, are not in the table; this limit was worked out from the counts and the input size of 300 in the checkpoint. One input of the graph network is 200 RDKit descriptors, scaled with curves that the descriptastorus package fitted on 100,000 compounds of the Novartis internal catalogue (Yang et al. 2019), which are not public."
+    },
+    {
+      "name": "electra-pubchem-pretraining",
+      "status": "unreleased",
+      "dataset_role": "input-model",
+      "dataset": "PubChem subset chosen by clustering (PubChemKMeans in chebai)",
+      "label_origin": "none",
+      "negatives": "none",
+      "reason_code": "not_released",
+      "reason": "The ELECTRA network started from the file pubchem_kmeans_pretrained.ckpt. Neither that file nor its list of molecules was found on the authors' Hugging Face and GitHub pages, and the sample cannot be rebuilt.",
+      "dataset_url": "https://pubchem.ncbi.nlm.nih.gov/",
+      "evidence": "Setting pretrained_checkpoint in 14ko0zcf_epoch=193.ckpt; class PubChemKMeans in https://github.com/ChEB-AI/python-chebai/blob/v1.0.3/chebai/preprocessing/datasets/pubchem.py; the paper (doi 10.1039/d3dd00238a) says ELECTRA was pretrained on PubChem molecules.",
+      "confidence": "medium",
+      "note": "Pretraining set of the ELECTRA network, before its training on ChEBI; the graph network was not pretrained. That the set is the one PubChemKMeans builds is taken from the file name. With its default settings the class samples 1,000,000 PubChem compounds, clusters them and keeps the largest of three groups of clusters. The later electra_pretrained_118m model of the authors is another one."
+    },
+    {
+      "name": "c3po-v237",
+      "status": "pointer",
+      "dataset_role": "input-model",
+      "dataset": "C3PO benchmark, from ChEBI release 237",
+      "n_compounds": 177875,
+      "label_type": "binary",
+      "label_rule": "1 if the structure belongs to the ChEBI class",
+      "label_origin": "membership",
+      "negatives": "unlabelled",
+      "reason_code": "public_dataset",
+      "reason": "Public dataset on Hugging Face (dataset.json, 84 MB), so it is linked.",
+      "dataset_url": "https://huggingface.co/datasets/MonarchInit/C3PO",
+      "data_license": "CC-BY-4.0",
+      "data_license_source": "https://www.ebi.ac.uk/chebi/about",
+      "data_license_basis": "database-terms",
+      "evidence": "Dataset card (80% of the 177,875 structures for training, 20% for validation); 332 of the 338 classes in c3p_trust.json are counted on 142,300 structures, which is 80% of 177,875; example program https://github.com/chemkg/c3p/blob/v0.5.0/c3p/programs/11beta_hydroxy_steroid.py",
+      "confidence": "high",
+      "note": "Used by the C3P component: Python programs written by language models from the class definitions and corrected with examples of this table (doi 10.1186/s13321-025-01092-3). No weights were fitted. The same counts give the F1 weights of C3P in the vote."
+    },
+    {
+      "name": "chebi-lookup",
+      "status": "pointer",
+      "dataset_role": "search-library",
+      "dataset": "ChEBI, release 244 or very close to it",
+      "label_origin": "membership",
+      "negatives": "none",
+      "reason_code": "in_checkpoints",
+      "reason": "The table that the model searches is already in its checkpoints (smiles_lookup.json, 146 MB). It was made from ChEBI, a public database.",
+      "dataset_url": "https://ftp.ebi.ac.uk/pub/databases/chebi/archive/chebi_legacy/archive/rel244/ontology/",
+      "data_license": "CC-BY-4.0",
+      "data_license_source": "https://www.ebi.ac.uk/chebi/about",
+      "data_license_basis": "database-terms",
+      "evidence": "Component chebi_lookup in https://github.com/ersilia-os/eos19mt/blob/ca342b41/model/framework/code/main.py; the release was worked out from two 5 MB pieces of smiles_lookup.json: 15,871 of 15,871 entries have the parents of release 244, 15,780 those of release 241.",
+      "confidence": "medium",
+      "note": "A molecule whose SMILES is in the table gets the parents of its ChEBI entry, with a vote weight of 10. The authors leave this component off by default; it is on in this model."
+    }
+  ],
+  "migration": {
+    "from": "October 2026 collection record (README and coverage.csv)",
+    "collected": "October 2026",
+    "converted": "2026-12-28"
+  }
+}
